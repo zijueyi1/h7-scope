@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+  workflow_dispatch: {}
+
+jobs:
+  build-and-host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM toolchain and build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Check target config consistency
+        run: sh tools/check_config.sh
+      - name: Build STM32H7 release firmware
+        run: |
+          cmake --preset release
+          cmake --build --preset release
+      - name: Run host behavioral and ELF section checks
+        run: sh tests/host/run.sh

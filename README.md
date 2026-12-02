@@ -1,5 +1,7 @@
 # h7_scope
 
+[![CI](https://github.com/zijueyi1/h7-scope/actions/workflows/ci.yml/badge.svg)](https://github.com/zijueyi1/h7-scope/actions/workflows/ci.yml)
+
 A single-channel digital oscilloscope on an STM32H753ZI: a 16-bit ADC sampling
 through DMA into AXI SRAM, a 1024-point real FFT over CMSIS-DSP, and a fixed
 length binary frame stream out of USB CDC. 15 hand-written source files (`7` `.c`
