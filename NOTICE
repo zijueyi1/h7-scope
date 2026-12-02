@@ -1,0 +1,34 @@
+Third party components vendored into this repository
+====================================================
+
+Nothing here is modified. The trees are byte identical to the releases named
+below, which is what makes updating them a replacement rather than a merge.
+The reason they are committed instead of fetched is that the generated half of
+this project comes out of STM32CubeMX, and a repository that needs a vendor GUI
+to build is not reproducible.
+
+1. STM32Cube FW_H7 V1.13.0
+   - hal_gen/drivers/CMSIS/            CMSIS-Core and device headers, Apache-2.0
+   - hal_gen/drivers/STM32H7xx_HAL_Driver/   STM32H7 HAL, BSD-3-Clause
+   - hal_gen/drivers/BSP/STM32H7xx_Nucleo/   Nucleo board support, BSD-3-Clause
+   - third_party/freertos/             FreeRTOS kernel + CMSIS-RTOS2 wrapper, MIT
+   - gen/app/middlewares_st/STM32_USB_Device_Library/  ST USB device library, SLA0044
+   License texts are kept in place: every one of those directories has its own
+   LICENSE or LICENSE.txt, and those files are the authoritative terms.
+
+2. CMSIS-DSP
+   - hal_gen/drivers/CMSIS_DSP/Inc/     Apache-2.0
+   - hal_gen/drivers/CMSIS_DSP/Lib/libarm_cortexM7lfdp_math.a
+     Prebuilt for Cortex-M7, little endian, fpv5, double precision. Must be
+     linked with -mfpu=fpv5-d16 -mfloat-abi=hard, or the wrong variant of every
+     DSP object is selected. The archive is ARM's build, redistributed as part
+     of FW_H7; it carries no separate license file, see the CMSIS terms.
+
+3. Generated application layer
+   - gen/app/core/, gen/app/usb_device/, gen/app/startup_*.s,
+     gen/app/*.ld, gen/app/h7_scope.ioc
+     Produced by STM32CubeMX 6.17.0 from the .ioc in that directory. ST's
+     generated-code terms apply to the unmodified parts; the contents of the
+     USER CODE blocks are this project's own work and are covered by LICENSE.
+
+No component in this list is relicensed by this project.

@@ -1,0 +1,41 @@
+# Build trees, one per preset
+build/
+**/build/
+
+# CMake housekeeping
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# STM32CubeMX transient state. Regeneration must not produce a diff; if it
+# does, a hand edit slipped into the generated tree and the next regeneration
+# would drop it silently.
+.mxproject
+**/.mxproject
+
+# STM32CubeIDE project metadata. This tree is built with CMake only; the
+# CubeIDE files carry absolute paths from whoever created the .ioc and are not
+# part of the build.
+.cproject
+.project
+.settings/
+**/.settings/
+*.launch
+
+# Tool and debugger leftovers
+openocd.log
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.o
+*.d
+
+# Editor and OS noise
+.DS_Store
+.vscode/
+**/.vscode/
+__pycache__/
+*.pyc
